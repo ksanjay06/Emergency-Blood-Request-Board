@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blood Requests — LifeLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/my-requests" class="brand">
+        <span class="brand-drop" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>LifeLine</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation"></nav>
+      <div class="nav-actions" id="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu hidden" id="mobile-menu"></div>
+  </header>
+
+  <main class="main-content container hidden" id="page-content" style="padding-top: 32px; padding-bottom: 48px;">
+    <div class="page-header">
+      <div>
+        <span class="badge badge-red">Requester Dashboard</span>
+        <h1 style="margin-top: 8px; font-size: 1.7rem;">Emergency Blood Requests</h1>
+        <p id="requester-welcome-summary" style="color: var(--muted); margin-top: 4px;"></p>
+      </div>
+      <div class="live-status-pill" id="socket-status-pill">
+        <span class="live-dot pulsing" id="socket-status-dot"></span>
+        <span id="socket-status-text">Ready</span>
+      </div>
+    </div>
+
+    <div class="board-layout requester-layout">
+      <!-- Left: Create Request Form -->
+      <section class="card" aria-labelledby="create-request-heading">
+        <h2 id="create-request-heading" style="font-size: 1.25rem; margin-bottom: 14px;">Post Urgent Request</h2>
+
+        <div class="donor-preview-banner" id="eligible-preview-banner" aria-live="polite">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span id="eligible-preview-text">Select blood group &amp; city to check matching donors nearby</span>
+        </div>
+
+        <div class="alert-banner alert-error hidden" id="req-error-banner" role="alert"></div>
+
+        <form id="create-request-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="req-patient">Patient name</label>
+            <input class="form-control" id="req-patient" name="patient_name" type="text" placeholder="e.g. Lakshmi Narayanan" required>
+            <span class="field-error" id="err-req-patient"></span>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Blood group needed</span>
+            <div class="blood-chips" id="req-blood-chips" role="radiogroup" aria-label="Select needed blood group">
+              <button type="button" class="blood-chip" data-bg="A+">A+</button>
+              <button type="button" class="blood-chip" data-bg="A-">A-</button>
+              <button type="button" class="blood-chip" data-bg="B+">B+</button>
+              <button type="button" class="blood-chip" data-bg="B-">B-</button>
+              <button type="button" class="blood-chip" data-bg="AB+">AB+</button>
+              <button type="button" class="blood-chip" data-bg="AB-">AB-</button>
+              <button type="button" class="blood-chip" data-bg="O+">O+</button>
+              <button type="button" class="blood-chip" data-bg="O-">O-</button>
+            </div>
+            <input type="hidden" id="req-blood-group" name="blood_group">
+            <span class="field-error" id="err-req-blood"></span>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="req-component">Component</label>
+              <select class="form-control" id="req-component" name="component">
+                <option value="whole_blood">Whole Blood</option>
+                <option value="platelets">Platelets</option>
+                <option value="plasma">Plasma</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-units">Units needed</label>
+              <input class="form-control" id="req-units" name="units_needed" type="number" min="1" max="20" value="2" required>
+              <span class="field-error" id="err-req-units"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="req-hospital">Hospital name</label>
+            <input class="form-control" id="req-hospital" name="hospital" type="text" placeholder="e.g. Apollo Hospitals, Greams Road" required>
+            <span class="field-error" id="err-req-hospital"></span>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="req-city">City</label>
+              <input class="form-control" id="req-city" name="city" type="text" list="req-city-suggestions" value="Chennai" required>
+              <datalist id="req-city-suggestions">
+                <option value="Chennai"></option>
+                <option value="Coimbatore"></option>
+                <option value="Madurai"></option>
+                <option value="Bengaluru"></option>
+                <option value="Hyderabad"></option>
+                <option value="Mumbai"></option>
+                <option value="Delhi"></option>
+                <option value="Kolkata"></option>
+              </datalist>
+              <span class="field-error" id="err-req-city"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-area">Area (optional)</label>
+              <input class="form-control" id="req-area" name="area" type="text" placeholder="e.g. Greams Road">
+            </div>
+          </div>
+
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="req-urgency">Urgency</label>
+              <select class="form-control" id="req-urgency" name="urgency">
+                <option value="critical">Critical (Immediate)</option>
+                <option value="within_24h">Within 24 Hours</option>
+                <option value="planned">Planned</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-needed-by">Needed by</label>
+              <input class="form-control" id="req-needed-by" name="needed_by" type="datetime-local" required>
+              <span class="field-error" id="err-req-needed"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="req-phone">Attender / Contact phone</label>
+            <div class="input-wrap">
+              <input class="form-control" id="req-phone" name="contact_phone" type="tel" maxlength="16" placeholder="98765 43210" required>
+              <span class="phone-preview-badge hidden" id="req-phone-preview"></span>
+            </div>
+            <span class="form-hint">Shared with donors only after they accept your request.</span>
+            <span class="field-error" id="err-req-phone"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="req-reason">Reason / short note (optional)</label>
+            <textarea class="form-control" id="req-reason" name="reason" rows="2" maxlength="300" placeholder="e.g. Emergency cardiac surgery at Ward 4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="req-submit-btn">Broadcast Emergency Request</button>
+        </form>
+      </section>
+
+      <!-- Right: My Posted Requests -->
+      <section aria-labelledby="my-requests-list-heading">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px;">
+          <h2 id="my-requests-list-heading" style="font-size: 1.25rem;">Your Active &amp; Past Requests</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="refresh-mine-btn">Refresh</button>
+        </div>
+
+        <div id="mine-skeleton" class="cards-grid">
+          <div class="card"><div class="skeleton" style="height: 170px;"></div></div>
+          <div class="card"><div class="skeleton" style="height: 170px;"></div></div>
+        </div>
+
+        <div id="mine-list" class="cards-grid hidden"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>LifeLine – Emergency Blood Request Board</strong>
+      <p class="disclaimer">LifeLine connects donors and patients. Always verify requests with the hospital's blood bank before donating.</p>
+    </div>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/my-requests.js"></script>
+</body>
+</html>

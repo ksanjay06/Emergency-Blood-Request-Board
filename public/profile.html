@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Profile — LifeLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/board" class="brand">
+        <span class="brand-drop" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>LifeLine</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation"></nav>
+      <div class="nav-actions" id="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu hidden" id="mobile-menu"></div>
+  </header>
+
+  <main class="main-content container hidden" id="page-content" style="padding-top: 32px; padding-bottom: 48px;">
+    <div class="page-header">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="blood-drop-badge" aria-label="Your blood group">
+          <span id="profile-blood-badge">--</span>
+        </div>
+        <div>
+          <h1 id="profile-hero-name" style="font-size: 1.65rem;">Donor Profile</h1>
+          <p id="profile-hero-meta" style="color: var(--muted); margin-top: 2px;">Loading profile...</p>
+        </div>
+      </div>
+
+      <div class="toggle-row" style="min-width: 240px;">
+        <div>
+          <strong style="display: block; font-size: 0.9rem;">Availability</strong>
+          <span id="quick-avail-status" style="font-size: 0.8rem; color: var(--muted);">Checking...</span>
+        </div>
+        <label class="switch" aria-label="Toggle donation availability">
+          <input type="checkbox" id="quick-avail-toggle">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Skeleton loader -->
+    <div id="profile-skeleton" class="profile-grid">
+      <div class="card"><div class="skeleton" style="height: 200px;"></div></div>
+      <div class="card"><div class="skeleton" style="height: 360px;"></div></div>
+    </div>
+
+    <div id="profile-main-grid" class="profile-grid hidden">
+      <!-- Left column: 90-day Eligibility Card + Badges -->
+      <div class="stack-col">
+        <section class="card" aria-labelledby="eligibility-heading">
+          <span class="badge badge-red">90-Day Recovery Tracker</span>
+          <h2 id="eligibility-heading" style="margin-top: 10px; font-size: 1.25rem;">Next Eligible Donation</h2>
+
+          <div class="ring-card-body">
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                <circle class="progress-ring-track" cx="56" cy="56" r="44"></circle>
+                <circle class="progress-ring-fill" id="eligibility-ring" cx="56" cy="56" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
+              </svg>
+              <div class="progress-ring-center">
+                <span class="progress-ring-num" id="ring-days-num">--</span>
+                <span class="progress-ring-sub" id="ring-days-sub">days</span>
+              </div>
+            </div>
+            <div>
+              <strong id="eligibility-title" style="display: block; font-size: 1.02rem;">Checking status...</strong>
+              <p id="eligibility-subtitle" style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;"></p>
+            </div>
+          </div>
+
+          <div class="eligibility-checks" id="eligibility-checks"></div>
+        </section>
+
+        <section class="card" aria-labelledby="badges-heading">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <h2 id="badges-heading" style="font-size: 1.25rem;">Donor Badges</h2>
+            <span class="badge badge-green" id="total-donations-pill">0 donations</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 4px;">
+            Confirmed donations unlock community recognition tiers.
+          </p>
+          <div class="badges-grid" id="badges-grid"></div>
+        </section>
+      </div>
+
+      <!-- Right column: Edit Profile Form + Donation History -->
+      <div class="stack-col">
+        <section class="card" aria-labelledby="edit-profile-heading">
+          <h2 id="edit-profile-heading" style="font-size: 1.25rem; margin-bottom: 16px;">Edit Donor Details</h2>
+
+          <div class="alert-banner alert-error hidden" id="profile-error-banner" role="alert"></div>
+
+          <form id="profile-form" novalidate>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full name</label>
+                <input class="form-control" id="prof-name" name="name" type="text" required>
+                <span class="field-error" id="err-prof-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prof-phone">Mobile number</label>
+                <div class="input-wrap">
+                  <input class="form-control" id="prof-phone" name="phone" type="tel" maxlength="16" required>
+                  <span class="phone-preview-badge hidden" id="prof-phone-preview"></span>
+                </div>
+                <span class="field-error" id="err-prof-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Blood group</span>
+              <div class="blood-chips" id="prof-blood-chips" role="radiogroup" aria-label="Select blood group">
+                <button type="button" class="blood-chip" data-bg="A+">A+</button>
+                <button type="button" class="blood-chip" data-bg="A-">A-</button>
+                <button type="button" class="blood-chip" data-bg="B+">B+</button>
+                <button type="button" class="blood-chip" data-bg="B-">B-</button>
+                <button type="button" class="blood-chip" data-bg="AB+">AB+</button>
+                <button type="button" class="blood-chip" data-bg="AB-">AB-</button>
+                <button type="button" class="blood-chip" data-bg="O+">O+</button>
+                <button type="button" class="blood-chip" data-bg="O-">O-</button>
+              </div>
+              <input type="hidden" id="prof-blood-group" name="blood_group">
+              <span class="field-error" id="err-prof-blood-group"></span>
+            </div>
+
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-city">City</label>
+                <input class="form-control" id="prof-city" name="city" type="text" list="prof-city-suggestions" required>
+                <datalist id="prof-city-suggestions">
+                  <option value="Chennai"></option>
+                  <option value="Coimbatore"></option>
+                  <option value="Madurai"></option>
+                  <option value="Bengaluru"></option>
+                  <option value="Hyderabad"></option>
+                  <option value="Mumbai"></option>
+                  <option value="Delhi"></option>
+                  <option value="Kolkata"></option>
+                  <option value="Pune"></option>
+                  <option value="Kochi"></option>
+                </datalist>
+                <span class="field-error" id="err-prof-city"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prof-area">Area (optional)</label>
+                <input class="form-control" id="prof-area" name="area" type="text" placeholder="e.g. Adyar, Velachery">
+                <span class="field-error" id="err-prof-area"></span>
+              </div>
+            </div>
+
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-dob">Date of birth</label>
+                <input class="form-control" id="prof-dob" name="dob" type="date" required>
+                <span class="field-error" id="err-prof-dob"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prof-weight">Weight (kg)</label>
+                <input class="form-control" id="prof-weight" name="weight_kg" type="number" min="30" max="250" required>
+                <span class="field-error" id="err-prof-weight"></span>
+              </div>
+            </div>
+
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prof-last-donated">Last donation date (optional)</label>
+                <input class="form-control" id="prof-last-donated" name="last_donated" type="date">
+                <span class="field-error" id="err-prof-last-donated"></span>
+              </div>
+
+              <div class="form-group" style="justify-content: flex-end;">
+                <div class="toggle-row">
+                  <div>
+                    <strong style="display: block; font-size: 0.9rem;">Available for alerts</strong>
+                    <span style="font-size: 0.78rem; color: var(--muted);">Include me in nearby matching</span>
+                  </div>
+                  <label class="switch" aria-label="Available for alerts">
+                    <input type="checkbox" id="prof-available" name="is_available">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="prof-save-btn">Save Profile Changes</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="history-heading">
+          <h2 id="history-heading" style="font-size: 1.25rem;">Donation &amp; Response History</h2>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>LifeLine – Emergency Blood Request Board</strong>
+      <p class="disclaimer">LifeLine connects donors and patients. Always verify requests with the hospital's blood bank before donating.</p>
+    </div>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLine – Emergency Blood Request Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-drop" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>LifeLine</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation"></nav>
+      <div class="nav-actions" id="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu hidden" id="mobile-menu"></div>
+  </header>
+
+  <main class="main-content container" style="padding-bottom: 64px;">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <span class="badge badge-red">Real-Time Hospital &amp; City Network</span>
+          <h1 class="hero-headline">When every minute counts, someone nearby can help.</h1>
+          <p style="color: var(--muted); font-size: 1.05rem; margin-top: 14px; max-width: 560px;">
+            LifeLine instantly alerts verified, eligible blood donors across Chennai and partner Indian cities the moment a hospital request is posted.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px;">
+            <a href="/register?role=donor" class="btn btn-primary">Donate Blood</a>
+            <a href="/register?role=requester" class="btn btn-outline">Request Blood</a>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--muted); margin-top: 14px;">
+            Privacy-first: phone numbers unlock only after a donor pledges to an emergency request.
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="animated-drop-svg" viewBox="0 0 180 180" fill="none">
+            <circle cx="90" cy="90" r="78" fill="rgba(215, 38, 61, 0.1)"/>
+            <path d="M90 24l37 37a52 52 0 1 1-74 0l37-37z" fill="#D7263D"/>
+            <path class="hero-ecg-line" d="M46 102h22l8-20 12 38 11-28 8 10h27" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Strip -->
+    <section class="live-stats-strip" aria-label="Live community statistics">
+      <div class="strip-stat-card">
+        <span class="strip-stat-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        <div>
+          <div class="stat-value" id="landing-donors-count" style="margin-top: 0;">0</div>
+          <span class="stat-label">Registered Donors</span>
+        </div>
+      </div>
+
+      <div class="strip-stat-card">
+        <span class="strip-stat-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </span>
+        <div>
+          <div class="stat-value" id="landing-fulfilled-count" style="margin-top: 0;">0</div>
+          <span class="stat-label">Requests Fulfilled</span>
+        </div>
+      </div>
+
+      <div class="strip-stat-card">
+        <span class="strip-stat-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </span>
+        <div>
+          <div class="stat-value" id="landing-cities-count" style="margin-top: 0;">0</div>
+          <span class="stat-label">Cities Covered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step How It Works -->
+    <section class="section-block" aria-labelledby="how-it-works-heading">
+      <div class="section-heading">
+        <span class="badge badge-red">How LifeLine Works</span>
+        <h2 id="how-it-works-heading" style="margin-top: 10px;">Three steps from urgent need to safe donation</h2>
+        <p>Designed around speed, medical eligibility checks, and donor contact privacy.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="card step-card">
+          <span class="step-number">1</span>
+          <h3 style="font-size: 1.15rem;">Post an Urgent Request</h3>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Hospital attenders or patients enter blood group, component, units needed, urgency level, and hospital location—seeing eligible donor counts immediately.
+          </p>
+        </article>
+
+        <article class="card step-card">
+          <span class="step-number">2</span>
+          <h3 style="font-size: 1.15rem;">Eligible Donors Alerted Live</h3>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Only compatible, available donors in the same city who have cleared the 90-day recovery window, age (18–65), and weight (45+ kg) rules receive real-time alerts.
+          </p>
+        </article>
+
+        <article class="card step-card">
+          <span class="step-number">3</span>
+          <h3 style="font-size: 1.15rem;">Accept &amp; Coordinate Safely</h3>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Contact numbers unlock with one-tap Call &amp; WhatsApp only once a donor clicks "I can donate". Confirming donation updates recovery tracking automatically.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Blood Group Compatibility Chart -->
+    <section class="section-block" aria-labelledby="compat-chart-heading">
+      <div class="section-heading">
+        <span class="badge badge-red">Reference Guide</span>
+        <h2 id="compat-chart-heading" style="margin-top: 10px;">Blood Group Compatibility Chart</h2>
+        <p>Select a donor blood group below to highlight every recipient group they can help.</p>
+      </div>
+
+      <div class="compat-filter-chips" id="landing-compat-chips" role="group" aria-label="Highlight donor blood group">
+        <button type="button" class="compat-chip-btn active" data-group="ALL">All Groups</button>
+        <button type="button" class="compat-chip-btn" data-group="O-">O-</button>
+        <button type="button" class="compat-chip-btn" data-group="O+">O+</button>
+        <button type="button" class="compat-chip-btn" data-group="A-">A-</button>
+        <button type="button" class="compat-chip-btn" data-group="A+">A+</button>
+        <button type="button" class="compat-chip-btn" data-group="B-">B-</button>
+        <button type="button" class="compat-chip-btn" data-group="B+">B+</button>
+        <button type="button" class="compat-chip-btn" data-group="AB-">AB-</button>
+        <button type="button" class="compat-chip-btn" data-group="AB+">AB+</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Donor Blood Group</th>
+              <th>Can Donate To (Recipients)</th>
+              <th>Can Receive From</th>
+            </tr>
+          </thead>
+          <tbody id="landing-compat-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>LifeLine – Emergency Blood Request Board</strong>
+      <p class="disclaimer">LifeLine connects donors and patients. Always verify requests with the hospital's blood bank before donating.</p>
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>
